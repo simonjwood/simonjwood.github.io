@@ -442,7 +442,7 @@
       extra() {
         return `<h2>ℤ[i] is a Euclidean domain</h2>
         <p class="small">For all ${T("\\alpha, \\beta\\in\\mathbb Z[i]")} with ${T("\\beta\\ne 0")} there are ${T("q, r\\in\\mathbb Z[i]")} with ${T("\\alpha = q\\beta + r")} and ${T("N(r) < N(\\beta)")}. The picture is the proof: the squares of side ${T("|\\beta|")} around the multiples of ${T("\\beta")} cover the plane, and no point of such a square is as far as ${T("|\\beta|")} from its centre.
-        Consequently ${T("\\mathbb Z[i]")} is a PID and a UFD, which is what makes the factorisation tab work.
+        Consequently ${T("\\mathbb Z[i]")} is a principal ideal domain and a unique factorisation domain, which is what makes the factorisation tab work.
         Try dragging ${T("\\alpha")} across an edge of the green square and watch ${T("q")} jump.</p>`;
       },
     };
