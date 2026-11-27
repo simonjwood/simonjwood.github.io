@@ -4,14 +4,14 @@
   const { tex: T, c: C } = UI;
   const PRIMES = [2, 3, 5, 7, 11, 13];
   const EXAMPLES = [
-    { label: "ℚ: (x³ − 2x² − 4) ÷ (x − 3)", field: "Q", f: "x^3 - 2x^2 - 4", g: "x - 3" },
-    { label: "ℚ: quadratic divisor", field: "Q", f: "2x^4 + 3x^3 - x + 5", g: "x^2 + x + 1" },
-    { label: "ℚ: fractions appear", field: "Q", f: "x^4 + 1", g: "2x^2 + 3" },
-    { label: "ℚ: exact division", field: "Q", f: "x^5 - 1", g: "x - 1" },
-    { label: "𝔽₅: needs an inverse", field: "5", f: "x^4 + 3x^3 + 2x + 1", g: "3x^2 + 2" },
-    { label: "𝔽₇: linear divisor", field: "7", f: "4x^3 + 2x + 5", g: "3x + 1" },
-    { label: "𝔽₂", field: "2", f: "x^5 + x + 1", g: "x^2 + x + 1" },
-    { label: "𝔽₁₁", field: "11", f: "x^6 + 5x^4 + 2", g: "2x^3 + 6x + 1" },
+    { label: "ℚ: (X³ − 2X² − 4) ÷ (X − 3)", field: "Q", f: "X^3 - 2X^2 - 4", g: "X - 3" },
+    { label: "ℚ: quadratic divisor", field: "Q", f: "2X^4 + 3X^3 - X + 5", g: "X^2 + X + 1" },
+    { label: "ℚ: fractions appear", field: "Q", f: "X^4 + 1", g: "2X^2 + 3" },
+    { label: "ℚ: exact division", field: "Q", f: "X^5 - 1", g: "X - 1" },
+    { label: "𝔽₅: needs an inverse", field: "5", f: "X^4 + 3X^3 + 2X + 1", g: "3X^2 + 2" },
+    { label: "𝔽₇: linear divisor", field: "7", f: "4X^3 + 2X + 5", g: "3X + 1" },
+    { label: "𝔽₂", field: "2", f: "X^5 + X + 1", g: "X^2 + X + 1" },
+    { label: "𝔽₁₁", field: "11", f: "X^6 + 5X^4 + 2", g: "2X^3 + 6X + 1" },
   ];
 
   window.LongDivisionApp = function () {
@@ -24,7 +24,7 @@
           <div class="field"><label for="in-g">g (divisor)</label><input id="in-g" spellcheck="false"></div>
           <button class="btn" type="submit">Divide</button>
         </form>
-        <div class="hint">Polynomials like <code>x^4 + 3x^3 - 2</code>, <code>1/2 x^2 + x</code> or <code>(x-1)(x+2)</code>. Over 𝔽<sub>p</sub> the coefficients are reduced mod p.</div>
+        <div class="hint">Polynomials like <code>X^4 + 3X^3 - 2</code>, <code>1/2 X^2 + X</code> or <code>(X-1)(X+2)</code>. Over 𝔽<sub>p</sub> the coefficients are reduced mod p.</div>
         <div class="chips" id="examples"><span class="label">Examples:</span></div>
         <div class="error" id="err" role="alert"></div>
       </section>
@@ -36,7 +36,7 @@
         </div>
         <div class="stack">
           <section class="card" id="card-tableau"><h3>Long division</h3><div class="table-wrap" id="tableau"></div>
-            <p class="caption">Terms of the same degree are written in the same column; gaps are left for missing powers of ${T("x")}.</p></section>
+            <p class="caption">Terms of the same degree are written in the same column; gaps are left for missing powers of ${T("X")}.</p></section>
           <section class="card" id="lookup-card" hidden>
             <div class="tabs" role="tablist" id="op-tabs">
               <button class="tab" role="tab" data-op="mul">Multiplication table</button>
@@ -50,7 +50,7 @@
 
     const $ = (id) => document.getElementById(id);
     const inF = $("in-f"), inG = $("in-g");
-    const st = { field: "Q", F: null, P: null, v: "x", f: null, g: null, res: null, steps: [], k: 0, op: "mul", opManual: false, pick: null };
+    const st = { field: "Q", F: null, P: null, v: "X", f: null, g: null, res: null, steps: [], k: 0, op: "mul", opManual: false, pick: null };
 
     /* field chips */
     const fieldBox = $("fields");
@@ -97,7 +97,7 @@
       }
       const vf = /[a-zA-Z]/.test(inF.value) ? f.variable : null, vg = /[a-zA-Z]/.test(inG.value) ? g.variable : null;
       if (vf && vg && vf !== vg) { $("err").textContent = `Use the same variable in f and g (found ${vf} and ${vg}).`; return; }
-      Object.assign(st, { F, P, v: vf || vg || "x", f: f.poly, g: g.poly });
+      Object.assign(st, { F, P, v: vf || vg || "X", f: f.poly, g: g.poly });
       st.res = P.divmod(st.f, st.g);
       st.steps = [{ kind: "setup" }];
       st.res.steps.forEach((_, i) => st.steps.push({ kind: "divide", i }, { kind: "multiply", i }, { kind: "subtract", i }));
@@ -272,9 +272,9 @@
             h += `<p class="step-text small">Then ${T(`\\tfrac{${a}}{${b}} = ${a}\\cdot ${bi} = ${a * bi}${a * bi >= p() ? ` \\equiv ${c}` : ""} \\pmod{${p()}}`)}.</p>`;
           }
         } else if (!F.eq(b, F.one)) {
-          h += `<p class="step-text small">Coefficients: ${T(`${F.tex(a)} \\div ${F.tex(b).replace(/^-/, "(-") + (F.isNeg(b) ? ")" : "")} = ${F.tex(c)}`)}; powers: ${T(`x^{${d}} / x^{${dg}} = x^{${e}}`)}.</p>`;
+          h += `<p class="step-text small">Coefficients: ${T(`${F.tex(a)} \\div ${F.tex(b).replace(/^-/, "(-") + (F.isNeg(b) ? ")" : "")} = ${F.tex(c)}`)}; powers: ${T(`${st.v}^{${d}} / ${st.v}^{${dg}} = ${st.v}^{${e}}`)}.</p>`;
         }
-        h += `<p class="step-text">Write ${T(C("cq", mono(c, e)))} in the quotient, above the ${T(e === 0 ? "constant" : e === 1 ? "x" : `x^{${e}}`)} column.</p>`;
+        h += `<p class="step-text">Write ${T(C("cq", mono(c, e)))} in the quotient, above the ${T(e === 0 ? "constant" : e === 1 ? st.v : `${st.v}^{${e}}`)} column.</p>`;
       } else if (s.kind === "multiply") {
         h += `<p class="step-text">Multiply all of ${T("g")} by the new quotient term:</p>`;
         h += T(`${C("cq", mono(c, e))}\\cdot ${txp(g)} = ${tx(stp.sub)}`, true);
@@ -297,7 +297,7 @@
           const x = R[k2] ?? F.zero, y = stp.sub[k2] ?? F.zero;
           if (F.isZero(x) && F.isZero(y)) continue;
           const z = F.sub(x, y);
-          const pw = k2 === 0 ? "1" : k2 === 1 ? "x" : `x^{${k2}}`;
+          const pw = k2 === 0 ? "1" : k2 === 1 ? st.v : `${st.v}^{${k2}}`;
           if (isFp()) {
             const raw = x - y;
             lines.push(T(`${pw}\\!:\\ ${x} - ${y} = ${raw}${raw < 0 || raw >= p() ? ` \\equiv ${z}` : ""}`));
@@ -326,7 +326,7 @@
         : `${tx(st.f)} = ${C("cq", txp(res.q))}\\,${txp(st.g)} + ${C("chi", tx(res.r))}`, true)}</div>`;
       const check = st.P.add(st.P.mul(res.q, st.g), res.r);
       h += `<p class="note small">Check: expanding ${T("q\\,g + r")} gives ${T(tx(check))} ${st.P.eq(check, st.f) ? "✓" : "✗"}</p>`;
-      if (st.P.isZero(res.r)) h += `<p class="note">The remainder is ${T("0")}, so ${T("g")} divides ${T("f")}${isFp() ? ` in ${T(st.F.texName + "[x]")}` : ""}.</p>`;
+      if (st.P.isZero(res.r)) h += `<p class="note">The remainder is ${T("0")}, so ${T("g")} divides ${T("f")}${isFp() ? ` in ${T(st.F.texName + `[${st.v}]`)}` : ""}.</p>`;
       el.innerHTML = h;
     }
 
@@ -404,8 +404,8 @@
     /* initial state */
     const h = UI.readHash();
     st.field = h.field && (h.field === "Q" || PRIMES.includes(Number(h.field))) ? h.field : "5";
-    inF.value = h.f ?? "x^4 + 3x^3 + 2x + 1";
-    inG.value = h.g ?? "3x^2 + 2";
+    inF.value = h.f ?? "X^4 + 3X^3 + 2X + 1";
+    inG.value = h.g ?? "3X^2 + 2";
     run();
     if (h.step) stepper.go(Number(h.step) || 0);
   };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Euclid in ℚ[x] · Rings visualised</title>
+<title>Euclidean division in ℚ[X] · Rings visualised</title>
 <meta name="description" content="Step through the extended Euclidean algorithm for polynomials with rational coefficients.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,9 +16,9 @@
 <body>
 <main>
   <p class="eyebrow">Euclidean algorithm · polynomials over ℚ</p>
-  <h1>The extended Euclidean algorithm in ℚ[x]</h1>
+  <h1>Euclidean division in ℚ[X]</h1>
   <div class="title-rule"></div>
-  <p class="lede" data-tex>The same algorithm works for polynomials: long division lowers the degree at every step. The last nonzero remainder, made monic, is the gcd, and the table gives Bézout coefficients \(s(x), t(x)\).</p>
+  <p class="lede" data-tex>The same algorithm works for polynomials: long division lowers the degree at every step. The last nonzero remainder, made monic, is the gcd, and the table gives Bézout coefficients \(s(X), t(X)\).</p>
   <div id="app"></div>
 </main>
 <footer class="site-footer">Rings · visualised — interactive companions to the lecture notes. Use ← → to step through an algorithm.</footer>
@@ -28,16 +28,16 @@
 <script src="assets/euclid-ui.js"></script>
 <script>EuclidApp({
   mode: "Q",
-  hint: "Type polynomials such as <code>x^4 - 1</code>, <code>1/2 x^3 + 2x</code> or factored forms like <code>(x-1)^2 (x+3)</code>. Fractions and decimals are allowed.",
-  defaults: { a: "x^4 - 1", b: "x^3 + 2x^2 - x - 2" },
+  hint: "Type polynomials such as <code>X^4 - 1</code>, <code>1/2 X^3 + 2X</code> or factored forms like <code>(X-1)^2 (X+3)</code>. Fractions and decimals are allowed.",
+  defaults: { a: "X^4 - 1", b: "X^3 + 2X^2 - X - 2" },
   examples: [
-    { label: "Common factor x²−1", a: "x^4 - 1", b: "x^3 + 2x^2 - x - 2" },
-    { label: "Shared root x = 1", a: "x^3 - 3x + 2", b: "x^2 + 2x - 3" },
-    { label: "Fractions appear", a: "x^3 + x + 1", b: "2x^2 + 3" },
-    { label: "x⁶−1 and x⁴−1", a: "x^6 - 1", b: "x^4 - 1" },
-    { label: "Factored input", a: "(x-1)^2 (x+2) (x^2+1)", b: "(x-1)(x+2)^2 (x-3)" },
-    { label: "Rational coefficients", a: "1/2 x^3 - 1/2 x", b: "2/3 x^2 - 2/3 x" },
-    { label: "Knuth's example", a: "x^8 + x^6 - 3x^4 - 3x^3 + 8x^2 + 2x - 5", b: "3x^6 + 5x^4 - 4x^2 - 9x + 21" }
+    { label: "Common factor X²−1", a: "X^4 - 1", b: "X^3 + 2X^2 - X - 2" },
+    { label: "Shared root X = 1", a: "X^3 - 3X + 2", b: "X^2 + 2X - 3" },
+    { label: "Fractions appear", a: "X^3 + X + 1", b: "2X^2 + 3" },
+    { label: "X⁶−1 and X⁴−1", a: "X^6 - 1", b: "X^4 - 1" },
+    { label: "Factored input", a: "(X-1)^2 (X+2) (X^2+1)", b: "(X-1)(X+2)^2 (X-3)" },
+    { label: "Rational coefficients", a: "1/2 X^3 - 1/2 X", b: "2/3 X^2 - 2/3 X" },
+    { label: "Knuth's example", a: "X^8 + X^6 - 3X^4 - 3X^3 + 8X^2 + 2X - 5", b: "3X^6 + 5X^4 - 4X^2 - 9X + 21" }
   ]
 });</script>
 </body>

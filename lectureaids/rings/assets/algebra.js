@@ -186,7 +186,7 @@
       return acc;
     };
     /* TeX, highest degree first */
-    P.tex = (a, v = "x") => {
+    P.tex = (a, v = "X") => {
       if (P.isZero(a)) return "0";
       let s = "";
       for (let e = a.length - 1; e >= 0; e--) {
@@ -300,8 +300,9 @@
       const tok = take();
       if (tok.t === "num") return P.trim([num(tok.v)]);
       if (tok.t === "var") {
-        if (variable && variable !== tok.v) throw new Error(`Use a single variable (found ${variable} and ${tok.v})`);
-        variable = tok.v;
+        const name = tok.v.toUpperCase(); // ring variables are written as capitals
+        if (variable && variable !== name) throw new Error(`Use a single variable (found ${variable} and ${name})`);
+        variable = name;
         return [QQ.zero, QQ.one];
       }
       if (tok.t === "(") {
@@ -313,7 +314,7 @@
     }
     const result = expr();
     if (i < tokens.length) throw new Error(`Unexpected "${tokens[i].v ?? tokens[i].t}"`);
-    return { coeffs: result, variable: variable || "x" };
+    return { coeffs: result, variable: variable || "X" };
   }
   Alg.parsePolyQ = parsePolyQ;
 
@@ -347,7 +348,7 @@
   };
   Alg.ZZ = ZZ;
 
-  function PolyDomain(F, v = "x") {
+  function PolyDomain(F, v = "X") {
     const P = Poly(F);
     return {
       name: `${F.name}[${v}]`,

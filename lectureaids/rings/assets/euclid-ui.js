@@ -1,4 +1,4 @@
-/* Interactive extended Euclidean algorithm — shared by the Z, Q[x] and F_p[x] pages.
+/* Interactive extended Euclidean algorithm — shared by the Z, Q[X] and F_p[X] pages.
  * Usage:  EuclidApp({ mode: "int" | "Q" | "Fp", examples: [...], defaults: {...} }) */
 (function () {
   "use strict";
@@ -34,7 +34,7 @@
     try { B = Alg.parsePoly(raw.b, F); } catch (e) { throw new Error("b: " + e.message); }
     const va = /[a-zA-Z]/.test(raw.a) ? A.variable : null, vb = /[a-zA-Z]/.test(raw.b) ? B.variable : null;
     if (va && vb && va !== vb) throw new Error(`Use the same variable in a and b (found ${va} and ${vb})`);
-    const v = va || vb || "x";
+    const v = va || vb || "X";
     const D = Alg.PolyDomain(F, v);
     if (D.P.isZero(A.poly) && D.P.isZero(B.poly)) {
       throw new Error(mode === "Fp" ? `Both polynomials are 0 in ${F.name.replace("_", "")}` : "Both polynomials are 0");
@@ -502,7 +502,7 @@
       if (W / H > 12n || H / W > 12n) cap.innerHTML += ` <span class="muted">The rectangle is very long and thin.</span>`;
     }
 
-    /* Q[x]: real graphs — every remainder vanishes at the common roots */
+    /* Q[X]: real graphs — every remainder vanishes at the common roots */
     function visGraph() {
       $("vis-title").textContent = "Common roots survive every step";
       const el = $("vis"), cap = $("vis-caption");
@@ -570,7 +570,7 @@
       cap.innerHTML = `Because ${T("r_k = s_k a + t_k b")}, every remainder vanishes wherever ${T("a")} and ${T("b")} both do, so the common roots survive every step and are exactly the roots of the gcd. ${rgTxt} <span class="muted">Each curve is rescaled and vertically compressed to fit; the zeros are unaffected.</span>`;
     }
 
-    /* F_p[x]: value table — common zeros are zeros of every remainder */
+    /* F_p[X]: value table — common zeros are zeros of every remainder */
     function visEvalGrid() {
       const p = st.F.p;
       const el = $("vis"), cap = $("vis-caption");
@@ -596,11 +596,11 @@
       }
       const common = new Set();
       for (let x = 0; x < p; x++) if (P.evalAt(st.a, x) === 0 && P.evalAt(st.b, x) === 0) common.add(x);
-      let h = `<div class="eval-wrap"><table class="evalgrid"><thead><tr><th class="rowh">x =</th>`;
+      let h = `<div class="eval-wrap"><table class="evalgrid"><thead><tr><th class="rowh">${st.v} =</th>`;
       for (let x = 0; x < p; x++) h += `<th>${x}</th>`;
       h += `</tr></thead><tbody>`;
       for (const row of visible) {
-        h += `<tr${row.i !== undefined && row.i !== lastRow && k !== m ? ' class="dim"' : ""}><th class="rowh ${row.cls}">${row.name}(x)</th>`;
+        h += `<tr${row.i !== undefined && row.i !== lastRow && k !== m ? ' class="dim"' : ""}><th class="rowh ${row.cls}">${row.name}(${st.v})</th>`;
         for (let x = 0; x < p; x++) {
           const val = P.evalAt(row.poly, x);
           h += `<td class="${val === 0 ? "z" : ""}${common.has(x) ? " common" : ""}">${val}</td>`;

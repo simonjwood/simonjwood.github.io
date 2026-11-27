@@ -23,9 +23,9 @@
   const PAGES = [
     ["index.html", "Overview"],
     ["long-division.html", "Long division"],
-    ["euclid-integers.html", "Euclid in ℤ"],
-    ["euclid-rational.html", "Euclid in ℚ[x]"],
-    ["euclid-finite-field.html", "Euclid in \u{1D53D}ₚ[x]"],
+    ["euclid-integers.html", "Euclidean division in ℤ"],
+    ["euclid-rational.html", "Euclidean division in ℚ[X]"],
+    ["euclid-finite-field.html", "Euclidean division in \u{1D53D}ₚ[X]"],
     ["gaussian-integers.html", "Gaussian integers"],
   ];
   const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>';

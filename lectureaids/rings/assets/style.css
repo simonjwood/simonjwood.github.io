@@ -174,7 +174,7 @@ a { color: var(--accent); }
 .icon-btn:hover { border-color: var(--accent); }
 .icon-btn svg { width: 18px; height: 18px; }
 .nav-toggle { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .nav-toggle { display: inline-grid; }
   .site-nav {
     display: none;
