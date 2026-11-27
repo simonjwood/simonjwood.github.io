@@ -1,28 +1,40 @@
 /* Rings visualisations — shared styles */
 :root {
-  --paper: #fbfaf5;
-  --dot: rgba(40, 70, 130, 0.12);
-  --ink: #1d2540;
-  --ink-soft: #5a6280;
-  --rule: #d9d6c8;
-  --card: rgba(255, 255, 255, 0.86);
-  --card-solid: #ffffff;
+  /* Light theme: pen on squared maths paper */
+  --paper: #fbf9f1;
+  --ink: #1c2338;
+  --ink-soft: #5b6178;
+  --rule: #d8d4c4;
+  --card: rgba(255, 254, 249, 0.9);
+  --card-solid: #fffefa;
   --field: #ffffff;
-  --accent: #2a3f8f;
-  --accent-soft: rgba(42, 63, 143, 0.1);
-  --c-r: #2563c9;
-  --c-q: #c47a12;
-  --c-s: #2e8b3e;
-  --c-t: #8a3fb8;
-  --c-hi: #d0362b;
-  --c-a: #2563c9;
-  --c-b: #c47a12;
-  --hi-row: rgba(196, 122, 18, 0.12);
-  --new-row: rgba(37, 99, 201, 0.1);
-  --shadow: 0 1px 2px rgba(29, 37, 64, 0.06), 0 4px 18px rgba(29, 37, 64, 0.06);
-  --lattice: rgba(29, 37, 64, 0.28);
-  --grid: rgba(29, 37, 64, 0.08);
-  --axis: rgba(29, 37, 64, 0.45);
+  --accent: #1f4fb5;
+  --accent-soft: rgba(31, 79, 181, 0.09);
+  --c-r: #1f5fc8;
+  --c-q: #c2530c;
+  --c-s: #1d7a3a;
+  --c-t: #7b3fb0;
+  --c-hi: #c8202a;
+  --c-a: #1f5fc8;
+  --c-b: #c2530c;
+  --hi-row: rgba(194, 83, 12, 0.1);
+  --new-row: rgba(31, 95, 200, 0.09);
+  --shadow: 0 1px 2px rgba(60, 50, 20, 0.06), 0 3px 12px rgba(60, 50, 20, 0.05);
+  --lattice: rgba(28, 35, 56, 0.3);
+  --grid: rgba(28, 35, 56, 0.07);
+  --axis: rgba(28, 35, 56, 0.5);
+  --bg-image:
+    linear-gradient(rgba(70, 120, 190, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 120, 190, 0.13) 1px, transparent 1px),
+    linear-gradient(rgba(70, 120, 190, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 120, 190, 0.07) 1px, transparent 1px);
+  --bg-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  /* Chalk dust and faint eraser smudges, used by the dark theme */
+  --chalk-dust:
+    radial-gradient(ellipse 60% 35% at 22% 18%, rgba(255, 255, 255, 0.045), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 78% 62%, rgba(255, 255, 255, 0.035), transparent 70%),
+    radial-gradient(ellipse 55% 25% at 40% 92%, rgba(255, 255, 255, 0.03), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -30,56 +42,60 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #14161f;
-    --dot: rgba(160, 180, 230, 0.09);
-    --ink: #e6e8f0;
-    --ink-soft: #9aa1b8;
-    --rule: #2f3344;
-    --card: rgba(28, 31, 43, 0.9);
-    --card-solid: #1c1f2b;
-    --field: #232737;
-    --accent: #9db0ff;
-    --accent-soft: rgba(157, 176, 255, 0.14);
-    --c-r: #6ea0ff;
-    --c-q: #f0a742;
-    --c-s: #5cc06d;
-    --c-t: #c590f2;
-    --c-hi: #ff6b5e;
-    --c-a: #6ea0ff;
-    --c-b: #f0a742;
-    --hi-row: rgba(240, 167, 66, 0.13);
-    --new-row: rgba(110, 160, 255, 0.14);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 18px rgba(0, 0, 0, 0.25);
-    --lattice: rgba(230, 232, 240, 0.3);
-    --grid: rgba(230, 232, 240, 0.07);
-    --axis: rgba(230, 232, 240, 0.45);
+    /* Dark theme: chalk on a green chalkboard */
+    --paper: #2f4f3e;
+    --ink: #f1f0e6;
+    --ink-soft: rgba(241, 240, 230, 0.68);
+    --rule: rgba(241, 240, 230, 0.2);
+    --card: rgba(255, 255, 255, 0.045);
+    --card-solid: #355745;
+    --field: #284435;
+    --accent: #f3e08a;
+    --accent-soft: rgba(243, 224, 138, 0.15);
+    --c-r: #9fd0f2;
+    --c-q: #f6ad6a;
+    --c-s: #c3e88d;
+    --c-t: #f2a6cf;
+    --c-hi: #ff8f80;
+    --c-a: #9fd0f2;
+    --c-b: #f6ad6a;
+    --hi-row: rgba(246, 173, 106, 0.15);
+    --new-row: rgba(159, 208, 242, 0.15);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 6px 22px rgba(0, 0, 0, 0.16);
+    --lattice: rgba(241, 240, 230, 0.34);
+    --grid: rgba(241, 240, 230, 0.075);
+    --axis: rgba(241, 240, 230, 0.5);
+    --bg-image: var(--chalk-dust);
+    --bg-size: auto;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #14161f;
-  --dot: rgba(160, 180, 230, 0.09);
-  --ink: #e6e8f0;
-  --ink-soft: #9aa1b8;
-  --rule: #2f3344;
-  --card: rgba(28, 31, 43, 0.9);
-  --card-solid: #1c1f2b;
-  --field: #232737;
-  --accent: #9db0ff;
-  --accent-soft: rgba(157, 176, 255, 0.14);
-  --c-r: #6ea0ff;
-  --c-q: #f0a742;
-  --c-s: #5cc06d;
-  --c-t: #c590f2;
-  --c-hi: #ff6b5e;
-  --c-a: #6ea0ff;
-  --c-b: #f0a742;
-  --hi-row: rgba(240, 167, 66, 0.13);
-  --new-row: rgba(110, 160, 255, 0.14);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 18px rgba(0, 0, 0, 0.25);
-  --lattice: rgba(230, 232, 240, 0.3);
-  --grid: rgba(230, 232, 240, 0.07);
-  --axis: rgba(230, 232, 240, 0.45);
+  /* Dark theme: chalk on a green chalkboard */
+  --paper: #2f4f3e;
+  --ink: #f1f0e6;
+  --ink-soft: rgba(241, 240, 230, 0.68);
+  --rule: rgba(241, 240, 230, 0.2);
+  --card: rgba(255, 255, 255, 0.045);
+  --card-solid: #355745;
+  --field: #284435;
+  --accent: #f3e08a;
+  --accent-soft: rgba(243, 224, 138, 0.15);
+  --c-r: #9fd0f2;
+  --c-q: #f6ad6a;
+  --c-s: #c3e88d;
+  --c-t: #f2a6cf;
+  --c-hi: #ff8f80;
+  --c-a: #9fd0f2;
+  --c-b: #f6ad6a;
+  --hi-row: rgba(246, 173, 106, 0.15);
+  --new-row: rgba(159, 208, 242, 0.15);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 6px 22px rgba(0, 0, 0, 0.16);
+  --lattice: rgba(241, 240, 230, 0.34);
+  --grid: rgba(241, 240, 230, 0.075);
+  --axis: rgba(241, 240, 230, 0.5);
+  --bg-image: var(--chalk-dust);
+  --bg-size: auto;
   color-scheme: dark;
 }
 
@@ -88,8 +104,9 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.2px);
-  background-size: 24px 24px;
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--serif);
   font-size: 18px;
