@@ -333,7 +333,7 @@
           <p class="small">The norm ${T("N\\colon \\mathbb Z[i]\\to\\mathbb Z_{\\ge 0}")} turns questions about ${T("\\mathbb Z[i]")} into questions about ordinary integers. Because ${T("N(zw)=N(z)N(w)")}, a factorisation ${T("z = xy")} gives a factorisation ${T("N(z)=N(x)N(y)")} in ${T("\\mathbb Z")}.</p>
           <ul class="small" style="margin:0;padding-left:1.2em">
             <li>${T("z")} is a unit ${T("\\iff N(z) = 1")}, so the units are ${T("\\pm1, \\pm i")}.</li>
-            <li>If ${T("N(z)")} is a prime number, then ${T("z")} is a Gaussian prime.</li>
+            <li>If ${T("N(z)")} is a prime number, then ${T("z")} is a Gaussian prime. Not all Gaussian primes are of this form.</li>
             <li>Associates have the same norm, but the same norm does not imply associate: compare ${T("2+i")} and ${T("2-i")}.</li>
             <li>The norm is the Euclidean function of ${T("\\mathbb Z[i]")} (see the next tab).</li>
           </ul>
