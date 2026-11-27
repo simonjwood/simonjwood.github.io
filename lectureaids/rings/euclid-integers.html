@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Euclid in ℤ · Rings visualised</title>
+<meta name="description" content="Step through the extended Euclidean algorithm for integers, with Bézout coefficients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <p class="eyebrow">Euclidean algorithm · integers</p>
+  <h1>The extended Euclidean algorithm in ℤ</h1>
+  <div class="title-rule"></div>
+  <p class="lede" data-tex>Divide with remainder until the remainder is zero. The last nonzero remainder is the gcd, and keeping track of two extra columns writes it as a combination \(g = s\,a + t\,b\).</p>
+  <div id="app"></div>
+</main>
+<footer class="site-footer">Rings · visualised — interactive companions to the lecture notes. Use ← → to step through an algorithm.</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/algebra.js"></script>
+<script src="assets/euclid-ui.js"></script>
+<script>EuclidApp({
+  mode: "int",
+  hint: "Any whole numbers, including negative or very large ones.",
+  defaults: { a: "240", b: "46" },
+  examples: [
+    { label: "240, 46", a: "240", b: "46" },
+    { label: "1071, 462", a: "1071", b: "462" },
+    { label: "Fibonacci 89, 55", a: "89", b: "55" },
+    { label: "Coprime 17, 5", a: "17", b: "5" },
+    { label: "Smaller first 46, 240", a: "46", b: "240" },
+    { label: "Negative −84, 36", a: "-84", b: "36" },
+    { label: "Large numbers", a: "123456789012345678901234567890", b: "987654321098765432109876543210" }
+  ]
+});</script>
+</body>
+</html>

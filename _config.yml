@@ -274,6 +274,11 @@ defaults:
       layout: single
       author_profile: true
   # _teaching
+  # Unlisted lecture aids: keep them out of sitemap.xml (pages also carry noindex)
+  - scope:
+      path: "lectureaids"
+    values:
+      sitemap: false
   - scope:
       path: ""
       type: teaching

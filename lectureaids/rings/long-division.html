@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Polynomial long division · Rings visualised</title>
+<meta name="description" content="Step-by-step polynomial long division over Q or F_p, with multiplication and addition tables for F_p.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <p class="eyebrow">Polynomials · division with remainder</p>
+  <h1>Polynomial long division</h1>
+  <div class="title-rule"></div>
+  <p class="lede" data-tex>Given polynomials \(f\) and \(g \ne 0\) over a field, long division finds the quotient \(q\) and remainder \(r\) with \(f = q\,g + r\) and \(\deg r < \deg g\). Choose \(\mathbb Q\) or \(\mathbb F_p\), enter two polynomials, and step through it.</p>
+  <div id="app"></div>
+</main>
+<footer class="site-footer">Rings · visualised — interactive companions to the lecture notes. Use ← → to step through an algorithm.</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/algebra.js"></script>
+<script src="assets/longdiv-ui.js"></script>
+<script>LongDivisionApp();</script>
+</body>
+</html>
