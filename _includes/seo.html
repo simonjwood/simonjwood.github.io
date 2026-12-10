@@ -10,12 +10,13 @@
   Browser-tab / search-result title: a page can set its own `seo_title`; a page whose
   title already is the site name is not repeated; otherwise "<page title> | <site name>".
 {% endcomment %}
+{% capture plain_page_title %}{% include plain-math.html text=page.title %}{% endcapture %}
 {% if page.seo_title %}
   {% assign seo_title = page.seo_title %}
 {% elsif page.title == site.title %}
   {% assign seo_title = site.title %}
 {% elsif page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+  {% assign seo_title = plain_page_title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% endif %}
 
 {% if seo_title %}
@@ -28,7 +29,33 @@
 
 <title>{{ seo_title | default: site.title }}{% if paginator %}{% unless paginator.page == 1 %} {{ site.title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
 
-{% assign seo_description = page.description | default: page.excerpt | default: site.description %}
+{% comment %}
+  Meta description, in order of preference: the page's own `description`; a
+  publication's `summary`; the page body's excerpt; for talks, teaching,
+  conferences and awards (which have no body), a sentence built from the front
+  matter; and only then the site-wide description.
+{% endcomment %}
+{% assign page_excerpt = page.excerpt | strip_html | strip %}
+{% assign page_year = page.date | date: "%Y" %}
+{% assign page_month = page.date | date: "%B %Y" %}
+{% if page.description %}
+  {% assign seo_description = page.description %}
+{% elsif page.summary %}
+  {% capture seo_description %}{% include plain-math.html text=page.summary %}{% endcapture %}
+{% elsif page_excerpt != "" %}
+  {% assign seo_description = page.excerpt %}
+{% elsif page.collection == "talks" %}
+  {% if page.type == "Conference" %}{% assign talk_kind = "Conference talk" %}{% else %}{% assign talk_kind = "Talk" %}{% endif %}
+  {% capture seo_description %}{{ talk_kind }} by {{ site.author.name }}: {{ plain_page_title }}. {{ page.venue }}{% if page.location %}, {{ page.location }}{% endif %}, {{ page_month }}.{% endcapture %}
+{% elsif page.collection == "teaching" %}
+  {% capture seo_description %}{{ page.type }} taught by {{ site.author.name }}: {{ plain_page_title }}. {{ page.venue }}{% if page.location %}, {{ page.location }}{% endif %}, {{ page_year }}.{% endcapture %}
+{% elsif page.collection == "conferences" %}
+  {% capture seo_description %}Conference co-organised by {{ site.author.name }}: {{ plain_page_title }}. {{ page.venue }}{% if page.location %}, {{ page.location }}{% endif %}, {{ page_month }}.{% endcapture %}
+{% elsif page.collection == "awards" %}
+  {% capture seo_description %}{{ plain_page_title }}{% if page.funder %}, {{ page.funder }}{% endif %}, {{ page_year }}. Awarded to {{ site.author.name }}.{% endcapture %}
+{% else %}
+  {% assign seo_description = site.description %}
+{% endif %}
 {% if seo_description %}
   {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
 {% endif %}
@@ -52,7 +79,7 @@
 
 <meta property="og:locale" content="{{ site.locale | default: "en" }}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
+<meta property="og:title" content="{{ plain_page_title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 
 {% if seo_url %}
   <link rel="canonical" href="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
@@ -65,7 +92,7 @@
 
 {% if site.twitter.username %}
   <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">
-  <meta name="twitter:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
+  <meta name="twitter:title" content="{{ plain_page_title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
   <meta name="twitter:description" content="{{ seo_description }}">
   <meta name="twitter:url" content="{{ canonical_url }}">
 
