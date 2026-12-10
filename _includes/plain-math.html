@@ -1,0 +1,54 @@
+{%- comment -%}
+  Turns the $$...$$ LaTeX used in titles and summaries into plain text for places
+  MathJax never reaches: the <title> element and meta descriptions, as shown in
+  browser tabs, search results and link previews.
+  Usage: {% capture x %}{% include plain-math.html text=page.title %}{% endcapture %}
+  Covers the site's own macros plus common Greek letters and symbols; add a line
+  here when a new one appears. A stray backslash in the built <title> or
+  description means a command is not handled yet.
+
+  Order matters: a command must be replaced before any shorter command that is a
+  prefix of it (\leqslant before \leq, \cdots before \cdot, \dots before \dot, \rightarrow before
+  \right, \infty before \in). \in, \le, \ge and \ne are left out on purpose, as
+  they are prefixes of \int, \left, \geq and \neg.
+{%- endcomment -%}
+{%- assign pm = include.text | default: "" | replace: "$$", "" -%}
+
+{%- comment -%} Hatted algebras the site uses; other hats and accents are dropped below. {%- endcomment -%}
+{%- assign pm = pm | replace: "\widehat{\mathfrak{sl}}", "ŝl" | replace: "\widehat{\mathfrak{osp}}", "ôsp" | replace: "\widehat{\mathfrak{gl}}", "ĝl" | replace: "\widehat{\mathfrak{g}}", "ĝ" -%}
+
+{%- comment -%} Number sets, then font and accent commands (dropped, keeping their argument). {%- endcomment -%}
+{%- assign pm = pm | replace: "\mathbb{Z}", "ℤ" | replace: "\mathbb{N}", "ℕ" | replace: "\mathbb{Q}", "ℚ" | replace: "\mathbb{R}", "ℝ" | replace: "\mathbb{C}", "ℂ" -%}
+{%- assign pm = pm | replace: "\mathfrak", "" | replace: "\mathcal", "" | replace: "\mathsf", "" | replace: "\mathrm", "" | replace: "\mathbb", "" | replace: "\mathbf", "" | replace: "\mathit", "" | replace: "\boldsymbol", "" | replace: "\operatorname", "" | replace: "\textrm", "" | replace: "\textbf", "" | replace: "\textsf", "" | replace: "\textit", "" | replace: "\text", "" -%}
+{%- assign pm = pm | replace: "\widehat", "" | replace: "\widetilde", "" | replace: "\overline", "" | replace: "\underline", "" | replace: "\hat", "" | replace: "\tilde", "" | replace: "\bar", "" | replace: "\dots", "…" | replace: "\dot", "" -%}
+
+{%- comment -%} Fractions: \frac{a}{b} becomes a/b. {%- endcomment -%}
+{%- assign pm = pm | replace: "\tfrac{", "" | replace: "\dfrac{", "" | replace: "\frac{", "" | replace: "}{", "/" -%}
+
+{%- comment -%} Arrows before \left and \right. {%- endcomment -%}
+{%- assign pm = pm | replace: "\longrightarrow", "⟶" | replace: "\Leftrightarrow", "⇔" | replace: "\leftrightarrow", "↔" | replace: "\hookrightarrow", "↪" | replace: "\twoheadrightarrow", "↠" | replace: "\Rightarrow", "⇒" | replace: "\rightarrow", "→" | replace: "\leftarrow", "←" | replace: "\mapsto", "↦" | replace: "\colon", ":" | replace: "\to", "→" -%}
+{%- assign pm = pm | replace: "\left", "" | replace: "\right", "" -%}
+
+{%- comment -%} Relations and operators. {%- endcomment -%}
+{%- assign pm = pm | replace: "\leqslant", "≤" | replace: "\geqslant", "≥" | replace: "\leq", "≤" | replace: "\geq", "≥" | replace: "\neq", "≠" -%}
+{%- assign pm = pm | replace: "\simeq", "≃" | replace: "\sim", "∼" | replace: "\cong", "≅" | replace: "\equiv", "≡" | replace: "\subseteq", "⊆" | replace: "\subset", "⊂" | replace: "\notin", "∉" -%}
+{%- assign pm = pm | replace: "\otimes", "⊗" | replace: "\boxtimes", "⊠" | replace: "\oplus", "⊕" | replace: "\times", "×" | replace: "\cdots", "⋯" | replace: "\ldots", "…" | replace: "\dots", "…" | replace: "\cdot", "·" | replace: "\circ", "∘" | replace: "\pm", "±" | replace: "\mp", "∓" -%}
+{%- assign pm = pm | replace: "\infty", "∞" | replace: "\partial", "∂" | replace: "\nabla", "∇" | replace: "\hbar", "ħ" | replace: "\ell", "ℓ" | replace: "\emptyset", "∅" -%}
+{%- assign pm = pm | replace: "\vert ", "&#124;" | replace: "\vert", "&#124;" | replace: "\mid", "&#124;" -%}
+
+{%- comment -%} Greek letters: variants first, then lower case, then capitals. {%- endcomment -%}
+{%- assign pm = pm | replace: "\varepsilon", "ε" | replace: "\vartheta", "ϑ" | replace: "\varphi", "φ" | replace: "\varrho", "ϱ" | replace: "\varsigma", "ς" -%}
+{%- assign pm = pm | replace: "\alpha", "α" | replace: "\beta", "β" | replace: "\gamma", "γ" | replace: "\delta", "δ" | replace: "\epsilon", "ϵ" | replace: "\zeta", "ζ" | replace: "\eta", "η" | replace: "\theta", "θ" | replace: "\iota", "ι" | replace: "\kappa", "κ" | replace: "\lambda", "λ" | replace: "\mu", "μ" -%}
+{%- assign pm = pm | replace: "\nu", "ν" | replace: "\xi", "ξ" | replace: "\pi", "π" | replace: "\rho", "ρ" | replace: "\sigma", "σ" | replace: "\tau", "τ" | replace: "\upsilon", "υ" | replace: "\phi", "ϕ" | replace: "\chi", "χ" | replace: "\psi", "ψ" | replace: "\omega", "ω" -%}
+{%- assign pm = pm | replace: "\Gamma", "Γ" | replace: "\Delta", "Δ" | replace: "\Theta", "Θ" | replace: "\Lambda", "Λ" | replace: "\Xi", "Ξ" | replace: "\Pi", "Π" | replace: "\Sigma", "Σ" | replace: "\Upsilon", "Υ" | replace: "\Phi", "Φ" | replace: "\Psi", "Ψ" | replace: "\Omega", "Ω" -%}
+
+{%- comment -%} Spacing commands. {%- endcomment -%}
+{%- assign pm = pm | replace: "\,", " " | replace: "\;", " " | replace: "\:", " " | replace: "\!", "" | replace: "\quad", " " | replace: "\ ", " " -%}
+
+{%- comment -%} Sub- and superscripts, then drop the remaining braces. {%- endcomment -%}
+{%- assign pm = pm | replace: "_{p,q}", "_(p,q)" | replace: "^{-1}", "⁻¹" -%}
+{%- assign pm = pm | replace: "{", "" | replace: "}", "" -%}
+{%- assign pm = pm | replace: "_0", "₀" | replace: "_1", "₁" | replace: "_2", "₂" | replace: "_3", "₃" | replace: "_4", "₄" | replace: "_5", "₅" | replace: "_6", "₆" | replace: "_7", "₇" | replace: "_8", "₈" | replace: "_9", "₉" -%}
+{%- assign pm = pm | replace: "_p", "ₚ" | replace: "_n", "ₙ" | replace: "_k", "ₖ" -%}
+{%- assign pm = pm | replace: "^0", "⁰" | replace: "^1", "¹" | replace: "^2", "²" | replace: "^3", "³" | replace: "^n", "ⁿ" | replace: "^*", "*" -%}
+{{- pm -}}
