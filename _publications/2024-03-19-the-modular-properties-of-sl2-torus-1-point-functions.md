@@ -3,6 +3,8 @@ title: 'The modular properties of $$\mathfrak{sl}(2)$$ torus $$1$$-point functio
 collection: publications
 category: manuscripts
 permalink: /publication/2024-03-19-the-modular-properties-of-sl2-torus-1-point-functions
+redirect_from:
+  - /publication/2024-04-19-the-modula-properties-of-sl2-torus-1-point-functions
 date: 2024-03-19
 venue: 'Transactions of the American Mathematical Society'
 preprinturl: 'https://arxiv.org/abs/2403.13182'
